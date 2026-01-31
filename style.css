@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: /*linear-gradient(to bottom, #d8c1ff, #f2e9ff),*/
+                url("bg.png") no-repeat center center/cover;
+    background-blend-mode: overlay;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* PAGE LAYOUT */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* TEXT */
+h1 {
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(0,0,0,0.6);
+    background: rgba(232, 222, 255, 0.45);
+    padding: 10px 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(178,132,255,0.7);
+    font-size: 3rem;
+}
+
+
+
+/* BUTTON */
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #b284ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #9b5cff;
+    transform: scale(1.05);
+}
+
+/* BINGKAI FOTO LINGKARAN */
+.photo-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 6px solid #b284ff;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* biar fotonya ikut lingkaran */
+    box-shadow: 0 0 15px rgba(178,132,255,0.7);
+}
+
+.photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* biar foto ter-crop rapi ke lingkaran */
+    border-radius: 50%;
+}
+
+
+/* KOTAK UCAPAN */
+.message-box, .lyrics-box {
+    background: rgba(232, 222, 255, 0.45);
+    padding: 15px;
+    border-radius: 15px;
+    width: 60%;
+    color: #4b2e83;
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(178,132,255,0.5);
+    font-size: 1.5rem;
+}
+
+
+/* ANIMASI POP-UP / POP-OUT (LEBIH MERIAH) */
+.animate {
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+    animation: popupFancy 1s ease-out forwards;
+}
+
+@keyframes popupFancy {
+    0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(30px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* ========== SPARKLE UPGRADE (LEBIH RAMAI) ========== */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    opacity: 0;
+    animation: sparkleMove 2s ease-out forwards;
+}
+
+/* Variasi ukuran sparkle */
+.sparkle.small { width: 4px; height: 4px; }
+.sparkle.big { width: 8px; height: 8px; }
+
+/* Animasi sparkle (bergerak + memudar) */
+@keyframes sparkleMove {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) translateY(-10px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-20px);
+    }
+}
+
+
+/* CONTROLS LAGU */
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: floatStar 4s linear infinite;
+}
+
+@keyframes floatStar {
+    0% { opacity: 0; transform: translateY(0); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-50px); }
+}
+

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD Adelaide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgm" loop>
+    <source src="bgm.mp3" type="audio/wav">
+</audio>
+
+<audio id="song">
+    <source src="dedel_hbd.wav" type="audio/wav">
+</audio>
+
+<!-- SPARKLE CONTAINER -->
+<div id="sparkle-container"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1 class="animate">HBD Adelaide</h1>
+    <button onclick="goTo(2, true)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1 class="animate">Selamat Ulang Tahun Dedel</h1>
+    <div class="photo-circle animate">
+        <img src="foto.png" alt="Dedel">
+    </div>
+    <button onclick="goTo(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1 class="animate">Dear Dedel</h1>
+    <div class="message-box animate">
+        <p>met ultah dedel</p>
+        <p>semoga panjang umur dan sehat selalu</p>
+        <p>makin cangtip dan sukses terus ke depannya</p>
+        <p>diriku ada hadiah kecil untuk dedel</p>
+        <p>maap liriknya asbun dikit :b</p>
+    </div>
+    <button onclick="goTo(4, false, true)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1 class="animate">Lagu untuk Dedel</h1>
+    <div class="lyrics-box animate">
+        <p>tiga ratus enam puluh lima hari berlalu</p>
+        <p>masih ingatkah awal pertama kita bertemu</p>
+        <p>dirimu dengan sifat lugu pipi merah malu</p>
+        <p>mendengar suara indah Adel sapa diriku</p>
+        <p>kini hari penuh istimewa datang padamu</p>
+        <p>senyum manis lebar terukir hiasi wajahmu</p>
+        <p>rayakan bertambah usia dewasa dirimu</p>
+        <p>kejar mimpimu, keinginanmu</p>
+        <p>doa yang terbaik untukmu</p>
+    </div>
+
+    <div class="controls">
+        <button onclick="playSong()">Play</button>
+        <button onclick="pauseSong()">Pause</button>
+        <button onclick="restartSong()">Restart</button>
+        <button onclick="stopSong()">Stop</button>
+    </div>
+
+    <button onclick="goTo(5, true)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+    <h1 class="animate">Untuk Dedel</h1>
+    <div class="message-box animate">
+        <p>hbd dedel</p>
+        <p>semoga semua hal baik</p>
+        <p>yang dedel inginkan</p>
+        <p>bisa cepat terwujud dan tercapai</p>
+        <p>terima kasih sudah menyempatkan</p>
+        <p>ripyu hadiah dadakan ini</p>
+        <p>pibesdey n be happy dedel</p>
+    </div>
+    <button onclick="goHome()">Home</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
